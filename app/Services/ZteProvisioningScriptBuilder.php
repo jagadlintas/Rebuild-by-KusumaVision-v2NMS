@@ -56,7 +56,7 @@ class ZteProvisioningScriptBuilder
 
         $lines[] = "pon-onu-mng {$onuIface}";
         $lines[] = $this->serviceLine($serviceName, $serviceMode, $vlan, $isBridge);
-	$lines[] = "vlan port veip_1 mode hybrid def-vlan {$vlan}";
+	    $lines[] = "vlan port veip_1 mode hybrid def-vlan {$vlan}";
         $lines = array_merge($lines, $this->tr069Lines($data));
         if (! $isBridge) {
             $lines[] = $wanLine;
