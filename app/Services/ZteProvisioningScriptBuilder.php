@@ -44,7 +44,7 @@ class ZteProvisioningScriptBuilder
         ];
 
         $lines[] = "description {$description}";
-	$lines[] = "sn-bind enable sn";
+	    $lines[] = "sn-bind enable sn";
 
         $lines[] = "tcont 1 name T-PPPOE profile {$tcontProfile}";
         $lines[] = 'gemport 1 name G-PPPOE unicast tcont 1';
@@ -56,8 +56,8 @@ class ZteProvisioningScriptBuilder
         $lines[] = '';
 
         $lines[] = "pon-onu-mng {$onuIface}";
-        $lines[] = $this->serviceLine($serviceName, PPPOE, $serviceMode, $vlan, $isBridge);
-	$lines[] = "vlan port veip_1 mode hybrid def-vlan {$vlan}";
+        $lines[] = $this->serviceLine($serviceName, $serviceMode, $vlan, $isBridge);
+	    $lines[] = "vlan port veip_1 mode hybrid def-vlan {$vlan}";
         $lines = array_merge($lines, $this->tr069Lines($data));
         if (! $isBridge) {
             $lines[] = $wanLine;
