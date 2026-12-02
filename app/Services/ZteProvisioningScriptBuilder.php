@@ -49,7 +49,7 @@ class ZteProvisioningScriptBuilder
         $lines[] = "tcont 1 name T-PPPOE profile {$tcontProfile}";
         $lines[] = 'gemport 1 name G-PPPOE tcont 1';
         if ($isBridge) {
-            $lines[] = 'switchport mode hybrid vport 1';
+            
         }
         $lines[] = "service-port 1 vport 1 user-vlan {$vlan} vlan {$vlan}";
         $lines[] = 'exit';
@@ -80,13 +80,13 @@ class ZteProvisioningScriptBuilder
     {
         // `type internet` dipakai OLT gaya bridge (mis. Bulumanis Lor); OLT gaya
         // routed (Pati/Sekarjalak) menghilangkannya (default = internet).
-        $type = $withType ? 'type internet ' : '';
+        $type = $withType ? '' : '';
 
         if (strtolower($mode) === 'transparent') {
             return "service {$serviceName} {$type}gemport 1";
         }
 
-        return "service {$serviceName} {$type}gemport 1 cos 0 vlan {$vlan}";
+        return "service {$serviceName} {$type}gemport 1 vlan {$vlan}";
     }
 
     /**
