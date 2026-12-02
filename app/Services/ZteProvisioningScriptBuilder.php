@@ -47,7 +47,7 @@ class ZteProvisioningScriptBuilder
 	    $lines[] = "sn-bind enable sn";
 
         $lines[] = "tcont 1 name T-PPPOE profile {$tcontProfile}";
-        $lines[] = 'gemport 1 name G-PPPOE unicast tcont 1';
+        $lines[] = 'gemport 1 name G-PPPOE tcont 1';
         if ($isBridge) {
             $lines[] = 'switchport mode hybrid vport 1';
         }
